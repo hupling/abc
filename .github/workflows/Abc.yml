@@ -1,8 +1,11 @@
 name: build and test Backend
 
 on: 
-    push: 
-
+  push
+  #schedule:
+   # - cron: '0 8 * * 1-5' # 08:00 Mon–Fri in Europe/Berlin
+ #     timezone: Europe/Berlin
+#  workflow_dispatch: # Optional: lets you trigger manually from the UI
 jobs:
   
   compliance:
@@ -14,6 +17,21 @@ jobs:
       uses: actions/checkout@v4
     - shell: bash
       run: |
-        echo "hallo"
-        gh issue list  
-        # --search '"fix login" in:title'
+        TITLE="fix login"
+        BODY="hallo"
+
+        # Suche nach offenen Issues, filtere exakt nach dem Titel und nimm das neueste (höchste Nummer)
+        ISSUE_NUMBER=$(gh issue list \
+          --state open \
+          --search "\"$TITLE\" in:title" \
+          --json number,title \
+          --jq "[.[] | select(.title == \"$TITLE\")] | max_by(.number).number")
+
+        # Prüfen, ob eine gültige Nummer (nicht leer und nicht "null") gefunden wurde
+        if [ -n "$ISSUE_NUMBER" ] && [ "$ISSUE_NUMBER" != "null" ]; then
+          echo "Neuestes passendes Issue #$ISSUE_NUMBER gefunden. Füge Kommentar hinzu..."
+          gh issue comment "$ISSUE_NUMBER" --body "$BODY"
+        else
+          echo "Kein passendes Issue gefunden. Erstelle neues Issue..."
+          gh issue create --title "$TITLE" --body "$BODY"
+        fi
