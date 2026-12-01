@@ -16,8 +16,10 @@ jobs:
     env:
      GH_TOKEN: ${{ github.token }}
     steps:
-    - name: Checkout code
-      uses: actions/checkout@v4
+    - name: jkl
+      run: |
+        exit 1
+      continue-on-error: true 
     - shell: bash
       run: |
         TITLE="fix login"
