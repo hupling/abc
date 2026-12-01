@@ -1,7 +1,7 @@
 name: build and test Backend
 
 on: 
-     pull_request:
+    push: 
 
 jobs:
   
@@ -11,22 +11,6 @@ jobs:
     steps:
     - name: Checkout code
       uses: actions/checkout@v4
-
-  produce-artifacts:
-    runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        color: ["ABC2"]
-    steps:
-      - id: str1
-        env:
-          color: ${{ matrix.color }}
-
-        run: |
-          echo ${{ github.event_name }}
-          echo "$color" 
-          echo "color=${color}" >> "$GITHUB_OUTPUT"
-      - name: a
-        run: |
-          echo $color
-          echo "Aus Output: ${{ steps.str1.outputs.color }}"
+    - shell: bash
+      run: |
+        echo "hallo"
