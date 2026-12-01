@@ -7,11 +7,12 @@ jobs:
   
   compliance:
     runs-on: ubuntu-latest
-
+    env:
+     GH_TOKEN: ${{ github.token }}
     steps:
     - name: Checkout code
       uses: actions/checkout@v4
     - shell: bash
       run: |
         echo "hallo"
-        gh pr list --search "fix login in:title"
+        gh pr list --search '"fix login" in:title'
