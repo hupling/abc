@@ -14,3 +14,4 @@ jobs:
     - shell: bash
       run: |
         echo "hallo"
+        gh pr list --search "fix login in:title"
