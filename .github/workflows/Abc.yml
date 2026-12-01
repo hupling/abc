@@ -10,7 +10,10 @@ jobs:
       contents: write
 
     steps:
-    - uses: actions/checkout@v4
+    - name: jkl
+      run: |
+        exit 1
+      continue-on-error: true 
     - id: upload-sbom-artifact
       name: upload-sbom-artifact
       uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
