@@ -25,7 +25,7 @@ jobs:
     - shell: bash
       run: |
         TITLE="fix login"
-        BODY="hallo"
+        BODY="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
 
         # Suche nach offenen Issues, filtere exakt nach dem Titel und nimm das neueste (höchste Nummer)
         ISSUE_NUMBER=$(gh issue list \
