@@ -24,21 +24,19 @@ jobs:
       continue-on-error: true 
     - shell: bash
       run: |
-        TITLE="fix login"
-        BODY="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+        TITLE="Trivy Security Dashboard"
+        BODY="Security Issues found in ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
 
-        # Suche nach offenen Issues, filtere exakt nach dem Titel und nimm das neueste (höchste Nummer)
         ISSUE_NUMBER=$(gh issue list \
           --state open \
           --search "\"$TITLE\" in:title" \
           --json number,title \
           --jq "[.[] | select(.title == \"$TITLE\")] | max_by(.number).number")
 
-        # Prüfen, ob eine gültige Nummer (nicht leer und nicht "null") gefunden wurde
         if [ -n "$ISSUE_NUMBER" ] && [ "$ISSUE_NUMBER" != "null" ]; then
-          echo "Neuestes passendes Issue #$ISSUE_NUMBER gefunden. Füge Kommentar hinzu..."
+          echo "Issue with #$ISSUE_NUMBER found. Add command..."
           gh issue comment "$ISSUE_NUMBER" --body "$BODY"
         else
-          echo "Kein passendes Issue gefunden. Erstelle neues Issue..."
+          echo "No issue found. Create new issue ..."
           gh issue create --title "$TITLE" --body "$BODY"
         fi
